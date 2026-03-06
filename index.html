@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Smart Garbage Reporter</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+header{
+background:green;
+color:white;
+padding:20px;
+}
+
+.container{
+background:white;
+width:80%;
+max-width:500px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+}
+
+button{
+background:green;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Smart Garbage Reporter ♻️</h1>
+<p>Help keep the city clean</p>
+</header>
+
+<div class="container">
+
+<h3>Upload Garbage Photo</h3>
+
+<input type="file" accept="image/*" capture="camera">
+
+<br><br>
+
+<h3>Your Location</h3>
+
+<p id="location">Location not detected</p>
+
+<button onclick="getLocation()">Detect Location</button>
+
+<br><br>
+
+<button onclick="sendReport()">Submit Report</button>
+
+<p id="status"></p>
+
+</div>
+
+<script>
+
+function getLocation(){
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+document.getElementById("location").innerHTML=
+
+"Latitude: "+position.coords.latitude+
+"<br>Longitude: "+position.coords.longitude;
+
+});
+
+}
+
+}
+
+function sendReport(){
+
+document.getElementById("status").innerHTML="Report sent successfully!";
+
+}
+
+</script>
+
+</body>
+Added website code
+</html>
